@@ -1,0 +1,39 @@
+{
+  "name": "dealertech-desafio-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Base do desafio full stack júnior DealerTech. Regras de negócio e interface são tarefas do candidato.",
+  "engines": {
+    "node": ">=24.0.0 <25",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/dev.mjs",
+    "dev:api": "node --env-file-if-exists=.env --watch server/index.ts",
+    "dev:mock": "node --env-file-if-exists=.env --watch server/mock-server.ts",
+    "dev:web": "vite --host 127.0.0.1",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:setup": "node --env-file-if-exists=.env scripts/db-setup.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --env-file-if-exists=.env --test tests/*.test.ts",
+    "build": "npm run check && vite build && tsc -p tsconfig.server.json",
+    "preview": "vite preview --host 127.0.0.1",
+    "start:api": "node --env-file-if-exists=.env dist/api/server/index.js",
+    "start:mock": "node --env-file-if-exists=.env dist/api/server/mock-server.js"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

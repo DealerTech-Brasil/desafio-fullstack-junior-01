@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dealertech
+      POSTGRES_PASSWORD: dealertech_local
+      POSTGRES_DB: dealertech_challenge
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - dealertech_challenge_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dealertech -d dealertech_challenge"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  dealertech_challenge_db:
